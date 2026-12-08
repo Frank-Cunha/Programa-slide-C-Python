@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Construtor de Apresentações — Lista Duplamente Encadeada</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+  <!-- ======================= Barra superior ======================= -->
+  <header class="topo">
+    <div class="marca">
+      <span class="logo">▤</span>
+      <input id="titulo-apresentacao" class="titulo-input" aria-label="Título da apresentação">
+    </div>
+    <div class="acoes-topo">
+      <button id="btn-nova" class="btn ghost" title="Nova apresentação vazia">Nova vazia</button>
+      <button id="btn-exemplo" class="btn ghost" title="Recarregar a apresentação de exemplo">Carregar exemplo</button>
+      <button id="btn-apresentar" class="btn primario">▶ Apresentar</button>
+    </div>
+  </header>
+
+  <main class="area">
+    <!-- ======================= Miniaturas ======================= -->
+    <aside class="lateral">
+      <button id="btn-novo-slide" class="btn primario largo">+ Novo slide</button>
+      <p class="dica">Arraste as miniaturas para mudar a ordem.</p>
+      <ol id="miniaturas" class="miniaturas"></ol>
+    </aside>
+
+    <!-- ======================= Editor ======================= -->
+    <section class="editor">
+      <div class="ferramentas">
+        <button id="btn-add-texto" class="btn">＋ Texto</button>
+        <button id="btn-add-imagem" class="btn">＋ Imagem</button>
+        <span class="sep"></span>
+        <button id="btn-duplicar" class="btn">⧉ Duplicar slide</button>
+        <button id="btn-remover-slide" class="btn perigo">🗑 Remover slide</button>
+      </div>
+
+      <div class="palco">
+        <div id="slide-editor" class="slide editavel"></div>
+        <div id="vazio" class="vazio" hidden>
+          <p>A lista está vazia (<code>inicio == NULL</code>).</p>
+          <button class="btn primario" onclick="novoSlide()">Criar o primeiro slide</button>
+        </div>
+      </div>
+
+      <nav class="navegacao">
+        <button id="nav-primeiro" class="btn" title="atual = inicio">⏮</button>
+        <button id="nav-anterior" class="btn" title="atual = atual->ant">◀ Anterior</button>
+        <span id="nav-pos" class="nav-pos">–</span>
+        <button id="nav-proximo" class="btn" title="atual = atual->prox">Próximo ▶</button>
+        <button id="nav-ultimo" class="btn" title="atual = fim">⏭</button>
+      </nav>
+    </section>
+
+    <!-- ======================= Propriedades ======================= -->
+    <aside class="propriedades">
+      <div id="props-slide">
+        <h3>Slide</h3>
+        <label>Título<input id="p-slide-titulo" type="text"></label>
+        <label>Cor de fundo<input id="p-slide-cor" type="color"></label>
+        <p class="dica">Clique em um elemento do slide para editá-lo. Arraste-o para mover e use o canto
+          inferior direito para redimensionar.</p>
+      </div>
+
+      <div id="props-elemento" hidden>
+        <h3 id="p-elem-titulo">Elemento</h3>
+        <label id="lbl-conteudo">Texto<textarea id="p-conteudo" rows="5"></textarea></label>
+        <div class="grade2">
+          <label>X (%)<input id="p-x" type="number" min="0" max="100"></label>
+          <label>Y (%)<input id="p-y" type="number" min="0" max="100"></label>
+          <label>Largura (%)<input id="p-largura" type="number" min="2" max="100"></label>
+          <label>Altura (%)<input id="p-altura" type="number" min="2" max="100"></label>
+        </div>
+        <div class="grade2" id="grupo-texto">
+          <label>Fonte<input id="p-fonte" type="number" min="8" max="160"></label>
+          <label>Cor<input id="p-cor" type="color"></label>
+        </div>
+        <div class="grade2">
+          <button id="btn-frente" class="btn" title="Move o nó uma posição para o fim da lista">⬆ Para frente</button>
+          <button id="btn-tras" class="btn" title="Move o nó uma posição para o início da lista">⬇ Para trás</button>
+        </div>
+        <button id="btn-remover-elem" class="btn perigo largo">Remover elemento</button>
+        <button id="btn-desselecionar" class="btn ghost largo">Voltar às propriedades do slide</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ======================= Visualização da estrutura ======================= -->
+  <section class="estrutura">
+    <div class="estrutura-cab">
+      <h2>Estrutura na memória (C)</h2>
+      <div id="resumo" class="resumo"></div>
+    </div>
+
+    <h4>Lista duplamente encadeada de slides</h4>
+    <div id="lista-slides" class="lista-mem"></div>
+
+    <h4 id="titulo-lista-elem">Lista simplesmente encadeada de elementos do slide atual</h4>
+    <div id="lista-elementos" class="lista-mem"></div>
+
+    <h4>Log de operações executadas em C</h4>
+    <ol id="log" class="log"></ol>
+  </section>
+
+  <!-- ======================= Modo apresentação ======================= -->
+  <div id="modo-apresentacao" class="modo-apresentacao" hidden>
+    <div id="slide-show" class="slide"></div>
+    <div class="show-info"><span id="show-pos"></span> · ← → navegam pela lista · Esc sai</div>
+  </div>
+
+  <!-- ======================= Diálogo de imagem ======================= -->
+  <dialog id="dlg-imagem">
+    <form method="dialog" class="dlg">
+      <h3>Inserir imagem</h3>
+      <label>Enviar arquivo<input id="img-arquivo" type="file" accept="image/*"></label>
+      <p class="dica centro">— ou —</p>
+      <label>URL da imagem<input id="img-url" type="url" placeholder="https://..."></label>
+      <menu>
+        <button value="cancelar" class="btn ghost">Cancelar</button>
+        <button id="img-ok" value="ok" class="btn primario">Inserir</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

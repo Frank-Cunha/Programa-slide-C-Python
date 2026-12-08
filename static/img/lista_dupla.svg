@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e3a5f"/>
+    </marker>
+  </defs>
+  <rect width="880" height="300" fill="#f4f7fb"/>
+
+  <!-- rótulos inicio / atual / fim -->
+  <g font-size="18" font-weight="600" fill="#0f766e" text-anchor="middle">
+    <text x="215" y="40">inicio</text>
+    <text x="440" y="40">atual</text>
+    <text x="665" y="40">fim</text>
+  </g>
+  <g stroke="#0f766e" stroke-width="2.5" marker-end="url(#seta)">
+    <line x1="215" y1="48" x2="215" y2="92"/>
+    <line x1="440" y1="48" x2="440" y2="92"/>
+    <line x1="665" y1="48" x2="665" y2="92"/>
+  </g>
+
+  <!-- nós -->
+  <g font-size="17" text-anchor="middle">
+    <g>
+      <rect x="140" y="100" width="150" height="110" rx="10" fill="#ffffff" stroke="#1e3a5f" stroke-width="2.5"/>
+      <line x1="140" y1="140" x2="290" y2="140" stroke="#1e3a5f" stroke-width="1.5"/>
+      <text x="215" y="127" font-weight="700" fill="#1e3a5f">Slide 1</text>
+      <text x="177" y="180" fill="#555">ant</text>
+      <text x="253" y="180" fill="#555">prox</text>
+      <line x1="215" y1="140" x2="215" y2="210" stroke="#1e3a5f" stroke-width="1.5"/>
+    </g>
+    <g>
+      <rect x="365" y="100" width="150" height="110" rx="10" fill="#fff7e0" stroke="#d97706" stroke-width="3"/>
+      <line x1="365" y1="140" x2="515" y2="140" stroke="#d97706" stroke-width="1.5"/>
+      <text x="440" y="127" font-weight="700" fill="#9a3412">Slide 2</text>
+      <text x="402" y="180" fill="#555">ant</text>
+      <text x="478" y="180" fill="#555">prox</text>
+      <line x1="440" y1="140" x2="440" y2="210" stroke="#d97706" stroke-width="1.5"/>
+    </g>
+    <g>
+      <rect x="590" y="100" width="150" height="110" rx="10" fill="#ffffff" stroke="#1e3a5f" stroke-width="2.5"/>
+      <line x1="590" y1="140" x2="740" y2="140" stroke="#1e3a5f" stroke-width="1.5"/>
+      <text x="665" y="127" font-weight="700" fill="#1e3a5f">Slide 3</text>
+      <text x="627" y="180" fill="#555">ant</text>
+      <text x="703" y="180" fill="#555">prox</text>
+      <line x1="665" y1="140" x2="665" y2="210" stroke="#1e3a5f" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- ponteiros prox (em cima) e ant (embaixo) -->
+  <g stroke="#1e3a5f" stroke-width="2.5" fill="none" marker-end="url(#seta)">
+    <path d="M 270 160 L 363 160"/>
+    <path d="M 495 160 L 588 160"/>
+    <path d="M 383 192 L 292 192"/>
+    <path d="M 608 192 L 517 192"/>
+    <path d="M 160 192 L 70 192"/>
+    <path d="M 720 160 L 810 160"/>
+  </g>
+  <g font-size="18" font-weight="700" fill="#b91c1c" text-anchor="middle">
+    <text x="45" y="198">NULL</text>
+    <text x="840" y="166">NULL</text>
+  </g>
+
+  <text x="440" y="265" font-size="18" fill="#333" text-anchor="middle">avançar: atual = atual-&gt;prox    •    retroceder: atual = atual-&gt;ant</text>
+</svg>
