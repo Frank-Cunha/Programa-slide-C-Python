@@ -12,7 +12,7 @@
 
 | | |
 |---|---|
-| **Aluno(a)** | _[preencha com seu nome]_ |
+| **Aluno(a)** | Franklin dos Santos Cunha|
 | **Disciplina** | Estrutura de Dados — Prova Prática 02 |
 | **Estrutura de dados** | Lista **duplamente encadeada** (slides) + lista **simplesmente encadeada** (elementos de cada slide) |
 | **Aplicação prática** | Construtor de Apresentações de Slides (ex.: PowerPoint) |
