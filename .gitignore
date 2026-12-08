@@ -1,0 +1,18 @@
+# binários gerados pela compilação
+*.dll
+*.so
+*.dylib
+*.exe
+*.o
+slides
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# imagens enviadas pela interface
+static/uploads/
+
+# configuração local do editor
+.claude/
